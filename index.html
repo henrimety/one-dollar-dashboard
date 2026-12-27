@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>$1 Service Dashboard</title>
+<title>Resell Dashboard</title>
 <style>
   :root {
     --bg: #f4f6fb;
@@ -176,6 +176,30 @@
     border-radius: 3px;
   }
   footer { margin-top: 22px; color: var(--muted); font-size: 0.8rem; }
+  .dash-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+  .dash-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 7px 11px;
+    border-radius: 999px;
+  }
+  .dash-nav a:hover { color: var(--text); border-color: var(--accent); }
+  .overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0 0; }
+  .project {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .project .pname { margin: 0; font-size: 1rem; }
+  .project .pmeta { color: var(--muted); font-size: 0.82rem; margin: 2px 0 8px; }
+  .project p { margin: 6px 0; font-size: 0.9rem; }
+  .project .big { font-size: 1.35rem; font-weight: 750; }
+  .project a { color: var(--accent); font-size: 0.88rem; font-weight: 700; text-decoration: none; }
+  .section { scroll-margin-top: 16px; }
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; }
   }
@@ -189,10 +213,43 @@
 <body>
 <main>
   <header>
-    <p class="kicker">Service pipeline</p>
-    <h1>$1 Website Review</h1>
-    <p class="subtitle">One dollar in, a short video with five fixes out, and a clearer next step. Built for local service businesses in Decatur and intown Atlanta.</p>
+    <p class="kicker">Resell dashboard</p>
+    <h1>Three things in flight</h1>
+    <p class="subtitle">A $1 service offer, a magnetic phone-holder test, and a new e-bike resale check. Each has its own status, math, and next action.</p>
   </header>
+  <nav class="dash-nav" aria-label="Dashboard sections">
+    <a href="#service">Service pipeline</a>
+    <a href="#phone-holder">Magnetic phone holder</a>
+    <a href="#ebike">E-bike resale</a>
+  </nav>
+
+  <section id="overview" class="panel" style="margin-top:18px">
+    <h2>Overview</h2>
+    <p class="hint">Where each thing stands right now. None of the purchase or outreach steps has been completed.</p>
+    <div class="overview">
+      <article class="project">
+        <p class="pname">$1 Service Pipeline</p>
+        <p class="pmeta">Local service businesses · outreach</p>
+        <p class="big">6 prospects</p>
+        <p>0 contacted · 0 sold · $0 collected.</p>
+        <p><a href="#service">Open the service pipeline →</a></p>
+      </article>
+      <article class="project">
+        <p class="pname">Magnetic Phone Holder</p>
+        <p class="pmeta">20-unit test · car phone mount</p>
+        <p class="big">$3.83 net / unit</p>
+        <p>$4.49 landed · $76.61 across 20 before packaging. No order placed.</p>
+        <p><a href="#phone-holder">Open the phone-holder math →</a></p>
+      </article>
+      <article class="project">
+        <p class="pname">New E-Bike Resale</p>
+        <p class="pmeta">ASKMY E900 example · local pickup first</p>
+        <p class="big">$869 MSRP / $608 dealer</p>
+        <p>Working assumption. $2,000 budget; $1,200 at-risk cap; −$600 stop. No purchase.</p>
+        <p><a href="#ebike">Open the e-bike check →</a></p>
+      </article>
+    </div>
+  </section>
 
   <section class="kpis" aria-label="Pipeline summary">
     <div class="kpi"><div class="label">Prospects</div><div class="value" id="kpiProspects">0</div></div>
@@ -202,7 +259,7 @@
   </section>
 
   <div class="layout">
-    <section>
+    <section id="service" class="section">
       <div class="panel">
         <h2>Prospects</h2>
         <p class="hint">Six local landscaping businesses from public search results. Contact details are public; verify before you use them. Status is saved in this browser.</p>
@@ -262,8 +319,71 @@
     </aside>
   </div>
 
+  <section id="phone-holder" class="section">
+    <div class="panel" style="margin-top:16px">
+      <h2>Magnetic phone holder — 20-unit test</h2>
+      <p class="hint">Universal air-vent mount with six magnets and a 360° fold. Passive: no battery, no charging, no app. Unbranded. This is a planning test, not a proven win.</p>
+      <div class="overview">
+        <article class="project">
+          <p class="pname">Landed cost</p>
+          <p class="big">$4.49</p>
+          <p>$3.59 item + $0.90 duty at 25% + $0 freight.</p>
+        </article>
+        <article class="project">
+          <p class="pname">Net per unit</p>
+          <p class="big">$3.83</p>
+          <p>After $17.94 revenue, $2.74 fees, $4.95 outbound, and a 10% return drag.</p>
+        </article>
+        <article class="project">
+          <p class="pname">20 units</p>
+          <p class="big">$76.61</p>
+          <p>Before packaging (about $0.40 per unit).</p>
+        </article>
+        <article class="project">
+          <p class="pname">Price check</p>
+          <p class="big">2.89×</p>
+          <p>$12.99 against a $11.22 2.5× floor. Market: $10.95–13.95, median $11.67.</p>
+        </article>
+      </div>
+      <p class="small muted" style="margin:12px 0 0">Demand read: 83,053 US listings and 39,277 units sold (third-party read, Nov 2026). That is a crowded market; 20 units may not clear in 30 days.</p>
+      <p class="small muted" style="margin:8px 0 0"><strong>Status:</strong> no order placed, no money spent, listing draft not published. Verify the HTS/duty, order 3–5 samples, run 30 sold comps, and confirm the supplier's quantity cap before buying.</p>
+      <p class="small muted" style="margin:8px 0 0"><strong>Note:</strong> the existing record is a car phone mount. I did not find a separate magnetic phone-case file. If you meant a different case, send the supplier or listing details and I'll replace this section.</p>
+    </div>
+  </section>
+
+  <section id="ebike" class="section">
+    <div class="panel" style="margin-top:16px">
+      <h2>New e-bike resale — check, not a purchase</h2>
+      <p class="hint">Product of record: ASKMY E900 example. New, completed bike; local pickup first. Verify current availability, price, and certification before doing anything else.</p>
+      <div class="overview">
+        <article class="project">
+          <p class="pname">MSRP / dealer</p>
+          <p class="big">$869 / $608</p>
+          <p>$608 assumes 30% off MSRP. The 40% regional-agent tier is different.</p>
+        </article>
+        <article class="project">
+          <p class="pname">Budget / at-risk</p>
+          <p class="big">$2,000 / $1,200</p>
+          <p>Working capital $1,200–1,400; reserve $600–800; stop and liquidate at −$600 realized loss.</p>
+        </article>
+        <article class="project">
+          <p class="pname">Certification</p>
+          <p class="big">Unverified</p>
+          <p>UL 2849/2271 per model is often $15,000–25,000 and 4–6 months. No certificate is published for the E900.</p>
+        </article>
+        <article class="project">
+          <p class="pname">Channel</p>
+          <p class="big">Local first</p>
+          <p>Online only if the brand allows it and shipping/battery rules allow. Do not import without a certified model.</p>
+        </article>
+      </div>
+      <p class="small muted" style="margin:12px 0 0"><strong>Blockers:</strong> dealer agreement not in writing; online-sales/MAP status unconfirmed; the E900 is not in ASKMY's public catalog (E26, E14, E14 Pro, E200, and E500 exist); the dealer form does not ask for entity, EIN, or insurance.</p>
+      <p class="small muted" style="margin:8px 0 0"><strong>Next:</strong> get a written dealer quote for a specific current SKU; confirm certification for that exact configuration; confirm online-sales rights; test one bike at local pickup before committing capital.</p>
+    </div>
+  </section>
+
   <footer>
-    Last updated December 26, 2026. Prospect notes come from public pages and search results, not a paid lead list. This dashboard does not send messages.
+    Last updated December 26, 2026. Prospect notes come from public pages and search results, not a paid lead list. This dashboard does not send messages. No orders were placed and no listing was published.
   </footer>
 </main>
 
